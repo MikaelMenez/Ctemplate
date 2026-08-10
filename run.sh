@@ -17,9 +17,9 @@ ARQUIVO_C="$1"
 NOME_EXEC=$(basename "$ARQUIVO_C" .c)
 EXEC_PATH="$OUTPUT_DIR/$NOME_EXEC"
 
-# Compila o arquivo C colocando o binário na pasta /out
+# Compila o arquivo C usando o padrão rigoroso C11 e flags de aviso estritas
 echo "Compilando $ARQUIVO_C para $EXEC_PATH..."
-gcc "$ARQUIVO_C" -o "$EXEC_PATH" -Wall -Wextra
+gcc -std=c11 -Wall -Wextra -pedantic -Werror "$ARQUIVO_C" -o "$EXEC_PATH"
 
 # Se a compilação for bem-sucedida, executa o programa
 if [ $? -eq 0 ]; then
